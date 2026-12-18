@@ -140,6 +140,9 @@ async def meal_clock() -> None:
                 except httpx.HTTPError as e:
                     print("meal ping failed:", e)
                     await asyncio.sleep(60)
+            else:
+                await say(f"I couldn't start the {hm} meal chat: Grok did not answer. "
+                          "Check the xAI credits and spending limit, then send ping to try again.")
         await asyncio.sleep(20)
 
 
